@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Print Service Options</title>
+  </head>
+  <body>
+    <main class="layout">
+      <header>
+        <h1>Print Service Options</h1>
+      </header>
+
+      <section class="card">
+        <h2>连接信息</h2>
+        <dl class="info-grid">
+          <div>
+            <dt>扩展 ID</dt>
+            <dd id="extensionId">读取中...</dd>
+          </div>
+          <div>
+            <dt>宿主状态</dt>
+            <dd id="hostDetails">检测中...</dd>
+          </div>
+        </dl>
+        <p id="statusLine" class="status">等待检测</p>
+        <div class="button-row">
+          <button id="refreshButton" type="button">重新检测</button>
+          <button id="diagnoseButton" type="button" class="subtle">运行诊断</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>默认打印偏好</h2>
+        <label>
+          <span>默认打印机</span>
+          <select id="defaultPrinter"></select>
+        </label>
+        <label>
+          <span>默认打印方式</span>
+          <select id="defaultMode">
+            <option value="odd">单数页面</option>
+            <option value="even">双数页面</option>
+            <option value="normal">全部页面</option>
+          </select>
+        </label>
+        <label>
+          <span>默认输出顺序</span>
+          <select id="defaultOrder">
+            <option value="asc">正序</option>
+            <option value="desc">倒序</option>
+          </select>
+        </label>
+        <button id="saveButton" type="button">保存默认设置</button>
+      </section>
+      <section class="card">
+        <h2>诊断输出</h2>
+        <p class="status">
+          点击“运行诊断”后，这里会显示宿主读取到的打印机列表、系统命令输出和扩展后台日志。
+        </p>
+        <label>
+          <span>宿主诊断 JSON</span>
+          <textarea id="diagnosticOutput" rows="16" readonly>尚未运行诊断</textarea>
+        </label>
+        <label>
+          <span>错误日志 / 后台日志</span>
+          <textarea id="logOutput" rows="12" readonly>尚未生成日志</textarea>
+        </label>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

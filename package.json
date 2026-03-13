@@ -1,0 +1,45 @@
+{
+  "name": "print-service-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension and native messaging host for local PDF printing.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "assets:generate": "node scripts/generate-store-assets.mjs",
+    "build": "npm run build:extension && npm run build:host && npm run host:manifest",
+    "build:extension": "vite build && node scripts/copy-extension-manifest.mjs",
+    "build:host": "tsup --config tsup.config.ts",
+    "build:landing": "node scripts/build-landing-site.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "dev": "vite build --watch",
+    "fmt": "prettier --write .",
+    "host:dev": "tsx src/native_host/index.ts",
+    "host:manifest": "node scripts/prepare-native-host.mjs",
+    "lint": "eslint .",
+    "package:extension": "node scripts/package-extension.mjs",
+    "prepare:store": "npm run assets:generate && npm run build && npm run build:landing && npm run package:extension",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@printers/printers": "^0.5.5",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/chrome": "^0.0.325",
+    "@types/node": "^22.13.10",
+    "eslint": "^9.22.0",
+    "jsdom": "^26.0.0",
+    "prettier": "^3.5.3",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vite": "^6.2.1",
+    "vitest": "^3.0.8"
+  }
+}

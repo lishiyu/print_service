@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Print Service Bridge",
+  "short_name": "Print Bridge",
+  "version": "0.1.0",
+  "description": "Upload PDF files and print them through a local native messaging host.",
+  "minimum_chrome_version": "116",
+  "permissions": ["nativeMessaging", "storage"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    },
+    "default_popup": "popup/index.html",
+    "default_title": "Print Service Bridge"
+  },
+  "options_page": "options/index.html"
+}

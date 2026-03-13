@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Print Service</title>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Chrome Print Bridge</p>
+        <h1>把本地 PDF 送进真实打印机</h1>
+        <p class="summary">
+          通过 Native Messaging 连接本地宿主，保留奇偶页、倒序和补空白页规则。
+        </p>
+        <div id="hostBadge" class="badge">检测中...</div>
+      </section>
+
+      <section class="panel">
+        <label class="upload">
+          <span class="label">选择 PDF</span>
+          <input id="fileInput" type="file" accept="application/pdf,.pdf" />
+          <strong id="fileLabel">尚未选择 PDF</strong>
+        </label>
+
+        <label class="field">
+          <span class="label">打印机</span>
+          <div class="inline">
+            <select id="printerSelect"></select>
+            <button id="refreshPrinters" type="button" class="subtle">刷新</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="label">任务名称</span>
+          <input id="jobName" type="text" placeholder="默认使用 PDF 文件名" />
+        </label>
+
+        <section class="field">
+          <span class="label">打印方式</span>
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="mode" value="odd" checked />
+              <span>单数页面</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="even" />
+              <span>双数页面</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="normal" />
+              <span>全部页面</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="field">
+          <span class="label">输出顺序</span>
+          <div class="choice-grid compact">
+            <label class="choice">
+              <input type="radio" name="order" value="asc" checked />
+              <span>正序</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="order" value="desc" />
+              <span>倒序</span>
+            </label>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button id="optionsButton" type="button" class="subtle">安装说明</button>
+          <button id="submitButton" type="button" class="primary">上传并打印</button>
+        </div>
+      </section>
+
+      <section class="panel panel-result">
+        <div class="status-row">
+          <span class="label">执行状态</span>
+          <span id="statusLine">等待操作</span>
+        </div>
+        <pre id="resultBox" class="result">等待提交...</pre>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>安装 Print Service Bridge</title>
+    <style>
+      :root {
+        --bg: #f4f8ff;
+        --bg2: #ffe9d6;
+        --ink: #1c2433;
+        --muted: rgba(28, 36, 51, 0.72);
+        --line: rgba(28, 36, 51, 0.12);
+        --brand: #005ed9;
+        --accent: #d86c1b;
+        --card: rgba(255, 255, 255, 0.9);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+        background:
+          radial-gradient(circle at top left, #ffffff 0, transparent 30%),
+          linear-gradient(160deg, var(--bg), var(--bg2));
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+        display: grid;
+        gap: 20px;
+      }
+
+      .hero,
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 24px;
+      }
+
+      h1,
+      h2 {
+        margin: 0 0 12px;
+      }
+
+      p,
+      li {
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 16px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .btn-secondary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      code {
+        background: rgba(0, 0, 0, 0.05);
+        padding: 2px 6px;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <h1>安装 Print Service Bridge</h1>
+        <p>在 Chrome 中上传 PDF，并通过本机打印宿主连接桌面打印机，支持奇偶页、倒序和诊断日志。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://chrome.google.com/webstore" target="_blank" rel="noreferrer">安装 Chrome 扩展</a>
+          <a class="btn btn-secondary" href="/downloads/native-host" target="_blank" rel="noreferrer">下载本地宿主</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>重要说明</h2>
+        <p>Print Service Bridge 需要两部分同时安装：</p>
+        <ul>
+          <li>Chrome 扩展</li>
+          <li>本地打印宿主程序</li>
+        </ul>
+        <p>仅安装扩展本身，无法直接访问系统打印机。</p>
+      </section>
+
+      <section class="grid">
+        <section class="card">
+          <h2>支持功能</h2>
+          <ul>
+            <li>上传本地 PDF</li>
+            <li>读取当前电脑已安装的打印机</li>
+            <li>全部页面、单数页、双数页打印</li>
+            <li>正序、倒序输出</li>
+            <li>奇偶页打印时自动补空白页</li>
+            <li>诊断日志和错误排查</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>为什么它更适合桌面打印</h2>
+          <ul>
+            <li>打印参数集中在一个入口</li>
+            <li>奇偶页、倒序和补空白页逻辑固定可复用</li>
+            <li>出现异常时可以直接查看诊断结果</li>
+            <li>适合高频办公打印和固定流程场景</li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="card">
+        <h2>常见问题</h2>
+        <p><strong>为什么安装扩展后还是看不到打印机？</strong></p>
+        <p>通常是因为本地宿主尚未安装、未正确注册，或浏览器尚未重新启动。请先打开 Options 页面并点击“运行诊断”。</p>
+        <p><strong>文档会上传到服务器吗？</strong></p>
+        <p>不会。PDF 只在本机处理，并通过本地宿主发送到当前电脑的打印系统。</p>
+        <p><strong>为什么需要本地宿主？</strong></p>
+        <p>因为 Chrome 扩展本身不能直接访问桌面打印机，本地宿主是浏览器与操作系统打印系统之间的桥接层。</p>
+      </section>
+
+      <section class="card">
+        <h2>联系支持</h2>
+        <p>如果安装后仍无法读取打印机，请在扩展 Options 页面点击“运行诊断”，并将诊断结果发送给支持团队。</p>
+        <p>支持邮箱：<code>support@example.com</code></p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Print Service Bridge | 本地 PDF 打印桥接</title>
+    <meta
+      name="description"
+      content="在 Chrome 中上传 PDF，并通过本机打印宿主连接桌面打印机，支持奇偶页、倒序、自动补空白页和诊断日志。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Print Service Bridge</p>
+          <h1>把 Chrome 里的 PDF 稳定送到你的桌面打印机</h1>
+          <p class="lead">
+            上传 PDF、读取当前电脑已安装的打印机、支持奇偶页和倒序输出，并提供完整诊断日志，适合桌面办公与批量打印场景。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://chrome.google.com/webstore" target="_blank" rel="noreferrer">
+              安装 Chrome 扩展
+            </a>
+            <a class="button button-secondary" href="/downloads/native-host" target="_blank" rel="noreferrer">
+              下载本地宿主
+            </a>
+          </div>
+          <p class="note">
+            首次使用需要同时安装 Chrome 扩展和本地 Native Messaging Host。
+          </p>
+        </div>
+        <div class="hero-preview">
+          <img src="./images/popup-1280x800.png" alt="Print Service Bridge Popup 预览图" />
+        </div>
+      </section>
+
+      <section class="panel panel-grid">
+        <div class="card">
+          <h2>适合什么场景</h2>
+          <ul>
+            <li>浏览器内快速打印 PDF</li>
+            <li>手动双面打印前的奇偶页拆分</li>
+            <li>需要倒序输出的桌面打印流程</li>
+            <li>需要宿主诊断和错误日志的企业部署</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>核心能力</h2>
+          <ul>
+            <li>读取当前电脑已安装的打印机列表</li>
+            <li>全部页面、单数页、双数页打印</li>
+            <li>正序、倒序输出</li>
+            <li>奇偶页打印时自动补空白页</li>
+            <li>本地宿主连接检测与日志诊断</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel panel-grid">
+        <div class="card">
+          <p class="eyebrow">Why It Works</p>
+          <h2>为什么它比浏览器默认打印更稳</h2>
+          <p>
+            Print Service Bridge 会在本机处理 PDF 的打印顺序、奇偶页规则和补空白页逻辑，再把任务交给系统打印服务，减少人工调整步骤。
+          </p>
+          <ul>
+            <li>打印参数集中在一个入口</li>
+            <li>奇偶页和倒序逻辑固定可复用</li>
+            <li>诊断日志可直接用于排查现场问题</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="eyebrow">What You See</p>
+          <h2>用户能直接感知到的体验</h2>
+          <ul>
+            <li>打开扩展即可选择 PDF 和打印机</li>
+            <li>不用手动拆分奇偶页</li>
+            <li>出现异常时可以直接查看诊断信息</li>
+            <li>适合高频办公打印和固定流程场景</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <p class="eyebrow">Preview</p>
+          <h2>界面预览</h2>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="./images/popup-1280x800.png" alt="Popup 页面截图" />
+            <figcaption>Popup：选择 PDF、打印机与打印参数</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="./images/options-1280x800.png" alt="Options 页面截图" />
+            <figcaption>Options：宿主安装引导与默认打印偏好</figcaption>
+          </figure>
+          <figure class="shot shot-wide">
+            <img src="./images/diagnostics-1280x800.png" alt="诊断页面截图" />
+            <figcaption>Diagnostics：查看宿主探测结果、系统命令输出和错误日志</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel panel-grid">
+        <div class="card">
+          <h2>常见问题</h2>
+          <p><strong>为什么只安装扩展还不能打印？</strong></p>
+          <p>因为 Chrome 扩展不能直接访问系统打印机，必须通过本地宿主桥接到桌面打印系统。</p>
+          <p><strong>文档会上传到服务器吗？</strong></p>
+          <p>不会。PDF 文档仅在本机处理，并通过本机宿主发送到当前电脑的打印系统。</p>
+        </div>
+        <div class="card">
+          <h2>排查建议</h2>
+          <ul>
+            <li>完全退出并重新打开 Chrome</li>
+            <li>打开 Options 页面，点击“运行诊断”</li>
+            <li>检查本地宿主日志是否有启动或崩溃信息</li>
+            <li>确认宿主 manifest 的扩展 ID 与当前正式扩展 ID 一致</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel cta">
+        <div>
+          <p class="eyebrow">Support</p>
+          <h2>需要帮助？</h2>
+          <p>
+            如果安装后仍无法读取打印机，请打开扩展 Options 页面，点击“运行诊断”，并将诊断结果发送给支持团队。
+          </p>
+        </div>
+        <div class="cta-meta">
+          <p>支持邮箱：<code>support@example.com</code></p>
+          <p>隐私政策：<a href="/privacy-policy" target="_blank" rel="noreferrer">查看隐私政策</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

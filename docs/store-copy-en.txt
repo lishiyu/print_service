@@ -1,0 +1,36 @@
+Name:
+Print Service Bridge
+
+Short Description:
+Upload PDF files in Chrome and send them to local printers through a native host, with odd/even pages, reverse order, and diagnostics.
+
+Detailed Description:
+Print Service Bridge is a Chrome extension for desktop printing workflows. It allows users to upload PDF files in Chrome and securely bridge print jobs to local system printers.
+
+Key features:
+1. Upload PDF files directly inside the extension
+2. Read the list of printers already installed on the current computer
+3. Print all pages, odd pages, or even pages
+4. Print in normal or reverse order
+5. Automatically append a blank page when needed for manual duplex workflows
+6. Built-in host diagnostics and error logs for troubleshooting
+
+How it works:
+- The extension provides the user interface for file selection, print settings, and job results
+- A local Native Messaging Host communicates with the operating system printing system
+- PDF processing happens locally on the user's machine
+
+Important:
+- This extension requires a separately installed local Native Messaging Host
+- Installing the extension alone is not enough to access system printers
+- The extension does not upload document contents to the developer's servers
+
+Permissions:
+- nativeMessaging: used to communicate with the locally installed print host
+- storage: used to store default printer, default print mode, default order, and recent job result
+
+Reviewer Notes:
+This extension uses nativeMessaging only to communicate with a locally installed Native Messaging Host on the same machine. Chrome extensions cannot directly access desktop printers, so the local host is required to read installed printers, prepare PDF page order, handle odd/even page logic, and submit print jobs locally. The extension does not upload selected PDF documents to the developer's servers. It stores only local print preferences and recent task results in chrome.storage.local.
+
+Privacy Summary:
+This extension does not upload selected PDF documents to the developer's servers. Document processing and print submission happen locally on the same machine. The extension stores only default printer, default print mode, default order, and recent job result in chrome.storage.local.
