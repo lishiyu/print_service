@@ -1,53 +1,55 @@
+[中文](./README.zh-CN.md) | English
+
 # Print Service Bridge
 
-Print Service Bridge 是一个面向桌面打印场景的工具集，包含：
+Print Service Bridge is a desktop PDF printing toolkit that includes:
 
-- Chrome 扩展
-- 本地 Native Messaging Host
-- 静态安装落地页
+- a Chrome extension
+- a local Native Messaging host
+- a static landing page
 
-它用于在 Chrome 中选择 PDF 文件，并把打印任务发送到当前电脑已安装的打印机。
+It lets users choose a local PDF file in Chrome and send the print job to printers already installed on the current computer.
 
-## 功能介绍
+## Features
 
-- 上传本地 PDF 文件
-- 读取当前电脑已安装的打印机列表
-- 支持 `normal / odd / even`
-- 支持 `asc / desc`
-- 当 `odd` 或 `even` 且 PDF 总页数为奇数时自动补 1 页空白页
-- 返回打印任务状态、失败原因和耗时
-- 提供宿主连接检测、诊断输出和错误日志
+- Upload local PDF files
+- Read the list of printers already installed on the current computer
+- Support `normal / odd / even` print modes
+- Support `asc / desc` print order
+- Automatically append one blank page when the PDF has an odd number of pages and the mode is `odd` or `even`
+- Return job status, failure reason, and duration
+- Provide host connection checks, diagnostics output, and error logs
 
-## 目录结构
+## Project Structure
 
 ```text
 src/
-  extension/      Chrome 扩展源码
-  landing/        静态落地页源码
-  native_host/    Native Messaging 宿主程序
-  shared/         共享类型、协议与校验
+  extension/      Chrome extension source
+  landing/        Static landing page source
+  native_host/    Native Messaging host
+  shared/         Shared types, protocol, and validation
 tests/
-  extension/      扩展相关测试
-  native_host/    宿主相关测试
-  shared/         公共逻辑测试
+  extension/      Extension tests
+  native_host/    Native host tests
+  shared/         Shared logic tests
 assets/
-  extension/      扩展清单与图标
-  store/          商店素材与截图
+  extension/      Extension manifest and icons
+  store/          Store assets and screenshots
 scripts/
-  *.mjs           构建、打包与注册脚本
+  *.mjs           Build, packaging, and registration scripts
 docs/
-  *.md            架构、上架、隐私和使用文档
+  *.md            Architecture, store, privacy, and usage docs
 ```
 
-## 安装与命令
+## Install and Commands
 
-安装依赖：
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-本地开发：
+Local development:
 
 ```bash
 make run
@@ -56,7 +58,7 @@ make lint
 make fmt
 ```
 
-常用命令：
+Common commands:
 
 ```bash
 npm run build
@@ -68,13 +70,13 @@ npm run prepare:store
 npm run typecheck
 ```
 
-注册本地宿主：
+Register the local host:
 
 ```bash
-node scripts/register-native-host.mjs --extension-id=<你的扩展ID>
+node scripts/register-native-host.mjs --extension-id=<your-extension-id>
 ```
 
-构建完成后可用产物：
+Build outputs:
 
 - `dist/extension`
 - `dist/native-host`
